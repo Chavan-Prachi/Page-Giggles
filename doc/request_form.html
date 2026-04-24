@@ -3,6 +3,7 @@
 
 <head>
 	<title>Request-Form</title>
+	<script src="request_form.js"></script>
 </head>
 
 <body bgcolor="#FFF5EE" leftmargin = '30' rightmargin = '30' width = "80%">
@@ -19,7 +20,7 @@
 </td>
 
 <td>
-	<img src = "assets/icon.png" width = "70" height = "70">
+	<img src = "../assets/icon.png" width = "70" height = "70">
 </td>
 </tr>
 
@@ -68,7 +69,7 @@
 <center>
 		<table width = 40% ><tr><td>
 
-		<form>
+		<form onsubmit="return validateForm()" onreset="resetMessage()">
 		<font color = 'white' size = 3 face="Arial">
 		<center>
 			<fieldset style="background-color:maroon;" >
@@ -92,7 +93,7 @@
 					</td>
 
 					<td>
-						<input type='text' size ='29'>
+						<input type='text' id='fname'size ='29'onfocus="highlightField(this)" onblur="normalField(this)">
 					</td>
 				</tr>
 
@@ -102,7 +103,7 @@
 					</td>
 
 					<td>
-						<input type='text' size ='29'>
+						<input type='text' id='lname' size ='29' onfocus="highlightField(this)" onblur="normalField(this)">
 					</td>
 				</tr>	
 
@@ -112,7 +113,7 @@
 					</td>
 
 					<td>
-						<input type='email' size ='29'>
+						<input type='email' id='email' size ='29' onfocus="highlightField(this)" onblur="normalField(this)">
 					</td>
 				</tr>
 
@@ -122,7 +123,7 @@
 					</td>
 
 					<td>
-						<input type='tel' pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" size ='29'>
+						<input type='tel' id='contact' pattern="[0-9]{10}" size='29'onfocus="highlightField(this)" onblur="normalField(this)">
 					</td>
 				</tr>
 
@@ -132,7 +133,7 @@
 					</td>
 
 					<td>
-						<input type='text' size ='29'>
+						<input type='text' id='book' size ='29' onfocus="highlightField(this)" onblur="normalField(this)">
 					</td>
 				</tr>
 
@@ -142,7 +143,7 @@
 					</td>
 
 					<td>
-						<input type='text' size ='29'>
+						<input type='text' id='author' size ='29' onfocus="highlightField(this)" onblur="normalField(this)">
 					</td>
 				</tr>
 
@@ -152,15 +153,15 @@
 					</td>
 
 					<td>
-						<textarea cols ='29'></textarea>
+						<textarea cols ='29' id='message' onfocus="highlightField(this)" onblur="normalField(this)"></textarea>
 					</td>
 				</tr>
 
 				<tr>
 					<td align = 'center' colspan ='2'>
-						<input type = 'submit'>
+						<input type = 'submit'onclick="submitMessage()">
 
-						<input type = 'reset'>
+						<input type = 'reset' onclick="resetMessage()">
 
 					</td>
 				</tr>
@@ -174,11 +175,13 @@
 			<font size="2" color="gray">
 			© 2026 All Rights Reserved
 			</font>
+
 		</center>
 		</font>
 		</form>
-		
-		
+		<!-- JSON Output Display Area -->
+		<p id="jsonOutput" style="margin-top:15px; padding:10px; background:#f9f9f9; border-left: 4px solid #4CAF50; border-radius:4px; font-family: monospace;"></p>
+	
 		</td></tr></table>
 	</center>
 
